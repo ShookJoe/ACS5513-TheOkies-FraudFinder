@@ -13,7 +13,6 @@ import numpy as np
 import pandas as pd
 
 from config.paths import MODELS_DIR
-from model.features import haversine_km
 from model.schema import CATEGORIES, FEATURES
 
 MODEL_PATH = MODELS_DIR / "fraud_model.joblib"
@@ -35,7 +34,6 @@ def form_to_features(form: dict) -> pd.DataFrame:
     in a real bank system they would come from a feature store.
     """
     ts = datetime.fromisoformat(form["trans_datetime"])
-    dob = datetime.fromisoformat(form["dob"])
     amt = float(form["amt"])
     card_mean = float(form.get("card_avg_amt") or amt)
     category = form["category"]
@@ -48,9 +46,8 @@ def form_to_features(form: dict) -> pd.DataFrame:
         "hour": ts.hour,
         "day_of_week": ts.weekday(),
         "is_night": int(ts.hour >= 22 or ts.hour < 4),
-        "age": round((ts - dob).days / 365.25, 1),
-        "distance_km": float(haversine_km(float(form["lat"]), float(form["long"]),
-                                          float(form["merch_lat"]), float(form["merch_long"]))),
+        "age": float(form["age"]),
+        "distance_km": float(form["distance_km"]),
         "log_city_pop": np.log1p(float(form["city_pop"])),
         "secs_since_last_txn": float(form.get("secs_since_last_txn") or -1),
         "txn_count_1h": float(form.get("txn_count_1h") or 0),

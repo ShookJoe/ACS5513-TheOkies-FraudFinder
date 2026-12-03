@@ -4,8 +4,7 @@ from app import create_app
 
 FORM = {
     "amt": "120.50", "trans_datetime": "2020-07-01T23:15", "category": "shopping_net",
-    "merch_lat": "35.47", "merch_long": "-97.52", "dob": "1985-03-02", "gender": "F",
-    "lat": "35.22", "long": "-97.44", "city_pop": "128000",
+    "distance_km": "28.5", "age": "35", "gender": "F", "city_pop": "128000",
 }
 
 
@@ -33,6 +32,8 @@ def test_predict_api_builds_features(client):
     body = client.post("/api/predict", json=FORM).get_json()
     assert body["features"]["is_night"] == 1
     assert body["features"]["hour"] == 23
+    assert body["features"]["age"] == 35
+    assert body["features"]["distance_km"] == 28.5
 
 
 def test_predict_api_rejects_bad_input(client):

@@ -29,15 +29,12 @@
       <select name="category">{% for c in categories %}
         <option value="{{ c }}" {{ 'selected' if form.category == c }}>{{ c }}</option>{% endfor %}
       </select></label>
-    <label>Merchant latitude<input name="merch_lat" type="number" step="any" required value="{{ form.merch_lat or '' }}"></label>
-    <label>Merchant longitude<input name="merch_long" type="number" step="any" required value="{{ form.merch_long or '' }}"></label>
+    <label>Distance from home (km)<input name="distance_km" type="number" step="any" min="0" required value="{{ form.distance_km or '' }}"></label>
   </fieldset>
   <fieldset><legend>Cardholder</legend>
-    <label>Date of birth<input name="dob" type="date" required value="{{ form.dob or '' }}"></label>
+    <label>Age<input name="age" type="number" step="any" min="0" max="120" required value="{{ form.age or '' }}"></label>
     <label>Gender
       <select name="gender"><option value="F" {{ 'selected' if form.gender == 'F' }}>F</option><option value="M" {{ 'selected' if form.gender == 'M' }}>M</option></select></label>
-    <label>Home latitude<input name="lat" type="number" step="any" required value="{{ form.lat or '' }}"></label>
-    <label>Home longitude<input name="long" type="number" step="any" required value="{{ form.long or '' }}"></label>
     <label>City population<input name="city_pop" type="number" min="1" required value="{{ form.city_pop or '' }}"></label>
   </fieldset>
   <fieldset><legend>Recent card activity (optional)</legend>
