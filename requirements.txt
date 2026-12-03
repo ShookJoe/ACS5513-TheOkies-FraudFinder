@@ -1,14 +1,11 @@
+# What the live website needs. Heroku installs ONLY this file, so keep it small.
+# (Everything for notebooks, EDA, data download and tests is in requirements-dev.txt.)
 pandas>=2.2
 numpy>=1.26
 scikit-learn>=1.5
 imbalanced-learn>=0.12
-xgboost>=2.0
-matplotlib>=3.8
-seaborn>=0.13
-tabulate>=0.9
 joblib>=1.4
 flask>=3.0
 gunicorn>=22.0
-kaggle>=1.6
-jupyterlab>=4.0
-pytest>=8.0
+# If the final saved model is an XGBoost model, add this line so Heroku can load it:
+# xgboost-cpu>=2.1

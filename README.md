@@ -7,7 +7,7 @@ Data: Kaggle [Credit Card Transactions Fraud Detection](https://www.kaggle.com/d
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows  (Mac/Linux: source .venv/bin/activate)
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # requirements.txt = only what the website needs (used by Heroku)
 ```
 
 ## Get & prepare the data
@@ -24,6 +24,16 @@ python scripts/eda.py             # -> storage/reports/eda_summary.md + storage/
 ```bash
 python run.py          # http://127.0.0.1:5000
 python -m pytest -q
+```
+
+## Deploy (Heroku)
+Heroku reads `Procfile` (`web: gunicorn run:app`), `.python-version` and `requirements.txt`.
+`.slugignore` keeps notebooks, tests and data out of the deployed app.
+```bash
+heroku login
+heroku git:remote -a <app-name>
+git push heroku main
+heroku open
 ```
 
 ## Repository layout

@@ -1,0 +1,6 @@
+notebooks/
+tests/
+data/
+storage/graphics/
+storage/reports/
+*.ipynb
