@@ -22,11 +22,6 @@ storage/reports/*
 !storage/graphics/.gitkeep
 !storage/reports/.gitkeep
 
-# Trained models ARE committed in iteration 3 so they ship with Heroku.
-# Until then, ignore them:
-storage/models/*
-!storage/models/.gitkeep
-
 # OS / editor
 .DS_Store
 Thumbs.db
