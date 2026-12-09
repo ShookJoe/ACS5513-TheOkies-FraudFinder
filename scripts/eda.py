@@ -19,7 +19,7 @@ import pandas as pd  # noqa: E402
 import seaborn as sns  # noqa: E402
 
 from config.paths import GRAPHICS_DIR, REPORTS_DIR, TRAIN_FILE  # noqa: E402
-from model.schema import NUMERIC_FEATURES, TARGET  # noqa: E402
+from model.schema import ALL_NUMERIC_FEATURES, TARGET  # noqa: E402
 
 
 def save(fig, name):
@@ -44,7 +44,7 @@ def main():
     save(fig, "class_balance.png")
 
     # 2. Numeric summary statistics by class
-    stats = df.groupby(label)[NUMERIC_FEATURES].describe().T
+    stats = df.groupby(label)[ALL_NUMERIC_FEATURES].describe().T
     lines += ["## Numeric features by class\n", stats.round(2).to_markdown(), ""]
 
     # 3. Amount distribution
@@ -70,7 +70,7 @@ def main():
     save(fig, "fraud_rate_by_category.png")
 
     # 6. Correlation with target
-    corr = df[NUMERIC_FEATURES + [TARGET]].corr()[TARGET].drop(TARGET).sort_values()
+    corr = df[ALL_NUMERIC_FEATURES + [TARGET]].corr()[TARGET].drop(TARGET).sort_values()
     lines += ["## Correlation with is_fraud\n", corr.round(3).to_frame("corr").to_markdown(), ""]
     fig, ax = plt.subplots(figsize=(5, 4))
     corr.plot.barh(ax=ax)

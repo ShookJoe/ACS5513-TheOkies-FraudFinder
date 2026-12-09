@@ -29,13 +29,11 @@
       <select name="category">{% for c in categories %}
         <option value="{{ c }}" {{ 'selected' if form.category == c }}>{{ c }}</option>{% endfor %}
       </select></label>
-    <label>Distance from home (km)<input name="distance_km" type="number" step="any" min="0" required value="{{ form.distance_km or '' }}"></label>
   </fieldset>
   <fieldset><legend>Cardholder</legend>
     <label>Age<input name="age" type="number" step="any" min="0" max="120" required value="{{ form.age or '' }}"></label>
     <label>Gender
       <select name="gender"><option value="F" {{ 'selected' if form.gender == 'F' }}>F</option><option value="M" {{ 'selected' if form.gender == 'M' }}>M</option></select></label>
-    <label>City population<input name="city_pop" type="number" min="1" required value="{{ form.city_pop or '' }}"></label>
   </fieldset>
   <fieldset><legend>Recent card activity (optional)</legend>
     <label>Seconds since last transaction<input name="secs_since_last_txn" type="number" min="0" value="{{ form.secs_since_last_txn or '' }}"></label>

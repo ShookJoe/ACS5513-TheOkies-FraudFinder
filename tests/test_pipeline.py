@@ -2,7 +2,7 @@ import pandas as pd
 
 from model.data import clean, quality_report
 from model.features import build_features, haversine_km
-from model.schema import FEATURES
+from model.schema import ALL_FEATURES
 from model.split import time_split
 
 
@@ -23,7 +23,7 @@ def test_clean_drops_pii_and_bad_rows(raw_sample):
 
 def test_features_only_use_past(raw_sample):
     feats = build_features(clean(raw_sample))
-    assert set(FEATURES) <= set(feats.columns)
+    assert set(ALL_FEATURES) <= set(feats.columns)
     card_a = feats[feats.cc_num == 111].reset_index(drop=True)
     # first txn has no history
     assert card_a.loc[0, "txn_count_1h"] == 0

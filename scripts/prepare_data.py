@@ -19,7 +19,7 @@ from config.paths import (PREPARED_DIR, RAW_TEST, RAW_TRAIN, REPORTS_DIR,  # noq
                           TEST_FILE, TRAIN_FILE, VAL_FILE)
 from model.data import clean, load_raw, quality_report  # noqa: E402
 from model.features import build_features  # noqa: E402
-from model.schema import FEATURES, TARGET  # noqa: E402
+from model.schema import ALL_FEATURES, TARGET  # noqa: E402
 from model.split import TIME_COL, time_split  # noqa: E402
 
 
@@ -57,7 +57,7 @@ def main():
     print("Engineering features...")
     full = build_features(pd.concat([train, test], ignore_index=True))
 
-    keep = [TIME_COL, "cc_num"] + FEATURES + [TARGET]
+    keep = [TIME_COL, "cc_num"] + ALL_FEATURES + [TARGET]
     dev = full[full["_source"] == "train"][keep]
     test_df = full[full["_source"] == "test"][keep].reset_index(drop=True)
     train_df, val_df, cutoff = time_split(dev, val_fraction=0.2)

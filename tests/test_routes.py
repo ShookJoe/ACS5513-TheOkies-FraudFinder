@@ -4,7 +4,7 @@ from app import create_app
 
 FORM = {
     "amt": "120.50", "trans_datetime": "2020-07-01T23:15", "category": "shopping_net",
-    "distance_km": "28.5", "age": "35", "gender": "F", "city_pop": "128000",
+    "age": "35", "gender": "F",
 }
 
 
@@ -33,7 +33,7 @@ def test_predict_api_builds_features(client):
     assert body["features"]["is_night"] == 1
     assert body["features"]["hour"] == 23
     assert body["features"]["age"] == 35
-    assert body["features"]["distance_km"] == 28.5
+    assert "distance_km" not in body["features"]
 
 
 def test_predict_api_rejects_bad_input(client):

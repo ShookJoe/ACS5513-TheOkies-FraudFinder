@@ -26,6 +26,7 @@ CATEGORIES = [
     "misc_pos", "personal_care", "shopping_net", "shopping_pos", "travel",
 ]
 
+# Inputs the model uses.
 NUMERIC_FEATURES = [
     "amt",
     "log_amt",
@@ -33,8 +34,6 @@ NUMERIC_FEATURES = [
     "day_of_week",
     "is_night",
     "age",
-    "distance_km",
-    "log_city_pop",
     "secs_since_last_txn",
     "txn_count_1h",
     "txn_count_24h",
@@ -45,3 +44,10 @@ NUMERIC_FEATURES = [
 CATEGORICAL_FEATURES = ["category", "gender"]
 
 FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES
+
+# Built and saved by data prep but no longer used by the model. Iteration 3
+# dropped them to shorten the web form (scripts/compare_inputs.py).
+UNUSED_FEATURES = ["distance_km", "log_city_pop"]
+
+ALL_NUMERIC_FEATURES = NUMERIC_FEATURES + UNUSED_FEATURES
+ALL_FEATURES = FEATURES + UNUSED_FEATURES

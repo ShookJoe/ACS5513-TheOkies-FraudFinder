@@ -47,8 +47,6 @@ def form_to_features(form: dict) -> pd.DataFrame:
         "day_of_week": ts.weekday(),
         "is_night": int(ts.hour >= 22 or ts.hour < 4),
         "age": float(form["age"]),
-        "distance_km": float(form["distance_km"]),
-        "log_city_pop": np.log1p(float(form["city_pop"])),
         "secs_since_last_txn": float(form.get("secs_since_last_txn") or -1),
         "txn_count_1h": float(form.get("txn_count_1h") or 0),
         "txn_count_24h": float(form.get("txn_count_24h") or 0),

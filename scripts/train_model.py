@@ -208,8 +208,8 @@ def main():
             "val": scores(y_val, val_proba, threshold),
             "train_seconds": train_seconds,
         }
-        if hasattr(model[-1], "n_iter_"):
-            results[name]["trees_used"] = int(np.max(model[-1].n_iter_))
+        if name == "gradient_boosting":
+            results[name]["trees_used"] = int(model[-1].n_iter_)
         fitted[name] = model
         val_probas[name] = val_proba
 
